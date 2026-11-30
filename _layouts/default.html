@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}Vine for Jira</title>
+    <meta name="description" content="{{ page.description | default: site.description }}" />
+    <link rel="icon" href="{{ '/assets/brand/vine-logo-144.png' | relative_url }}" />
+    <link rel="stylesheet" href="{{ '/assets/css/vine.css' | relative_url }}" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar__inner">
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="Vine home">
+          <svg class="brand__mark" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="9" height="3.4" rx="1.7" fill="currentColor" /><rect x="7.5" y="10.3" width="10" height="3.4" rx="1.7" fill="currentColor" /><rect x="12.5" y="16.1" width="9" height="3.4" rx="1.7" fill="currentColor" /><path d="M11.5 6.2c2.6 0 3.6 1.4 3.6 4.1M17.5 12c2.4 0 3.3 1.5 3.3 4.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /><path d="M15.1 3.6c-1.7.2-2.6 1.3-2.4 2.6 1.6-.1 2.5-1.2 2.4-2.6z" fill="currentColor" /></svg>
+          <span class="brand__word">Vine</span>
+          <span class="brand__tag">for Jira</span>
+        </a>
+        <nav class="bar__nav" aria-label="Main">
+          <a href="{{ '/getting-started' | relative_url }}">Guides</a>
+          <a href="{{ '/faq' | relative_url }}">FAQ</a>
+          <a class="bar__cta" href="{{ '/support' | relative_url }}">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    {% if page.url == "/" %}
+      {{ content }}
+    {% else %}
+      <div class="page">
+        <aside class="side" aria-label="Guides">
+          <p class="side__label">Guides</p>
+          <ul>
+            {% assign guides = "getting-started|Getting started,planning|Planning and dependencies,capacity|Team capacity,baselines-and-export|Views, baselines and export,faq|FAQ and troubleshooting,support|Support,privacy-policy|Privacy policy,eula|Licence agreement,data-security|Security and data handling" | split: "," %}
+            {% for g in guides %}
+              {% assign parts = g | split: "|" %}
+              {% assign href = "/" | append: parts[0] %}
+              {% assign href_html = href | append: ".html" %}
+              <li><a href="{{ href | relative_url }}" {% if page.url == href or page.url == href_html %}aria-current="page"{% endif %}>{{ parts[1] }}</a></li>
+            {% endfor %}
+          </ul>
+        </aside>
+        <main class="doc">
+          <h1>{{ page.title }}</h1>
+          {{ content }}
+        </main>
+      </div>
+    {% endif %}
+
+    <footer class="foot">
+      <div class="foot__inner">
+        <span class="foot__brand">Vine</span>
+        <span>Gantt charts and capacity for Jira · Runs on Atlassian Forge</span>
+        <span>
+          <a href="{{ '/support' | relative_url }}">Support</a> ·
+          <a href="{{ '/privacy-policy' | relative_url }}">Privacy</a> ·
+          <a href="{{ '/eula' | relative_url }}">Licence</a> ·
+          <a href="{{ '/data-security' | relative_url }}">Security</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
